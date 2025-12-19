@@ -1,13 +1,21 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState } from "react"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Card, CardContent } from "@/components/ui/card"
-import { Mail, Linkedin, Github, MapPin, Phone, Send, CheckCircle } from "lucide-react"
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Card, CardContent } from "@/components/ui/card";
+import {
+  Mail,
+  Linkedin,
+  Github,
+  MapPin,
+  Phone,
+  Send,
+  CheckCircle,
+} from "lucide-react";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -15,44 +23,46 @@ export default function Contact() {
     email: "",
     subject: "",
     message: "",
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [isSubmitted, setIsSubmitted] = useState(false)
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleInputChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+  ) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
-    })
-  }
+    });
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setIsSubmitting(true)
+    e.preventDefault();
+    setIsSubmitting(true);
 
     // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 2000))
+    await new Promise((resolve) => setTimeout(resolve, 2000));
 
-    setIsSubmitting(false)
-    setIsSubmitted(true)
-    setFormData({ name: "", email: "", subject: "", message: "" })
+    setIsSubmitting(false);
+    setIsSubmitted(true);
+    setFormData({ name: "", email: "", subject: "", message: "" });
 
     // Reset success message after 5 seconds
-    setTimeout(() => setIsSubmitted(false), 5000)
-  }
+    setTimeout(() => setIsSubmitted(false), 5000);
+  };
 
   const contactInfo = [
     {
       icon: <Mail className="w-6 h-6" />,
       label: "Email",
-      value: "dawitengdawork33@gmail.com",
-      href: "dawitengdawork33@gmail.com",
+      value: "eyoeldemis1048@gmail.com",
+      href: "eyoeldemis1048@gmail.com",
     },
     {
       icon: <Phone className="w-6 h-6" />,
       label: "Phone",
-      value: "+251902473275",
-      href: "tel:+251902473275",
+      value: "+251934931069",
+      href: "tel:+251934931069",
     },
     {
       icon: <MapPin className="w-6 h-6" />,
@@ -60,19 +70,19 @@ export default function Contact() {
       value: "Addis Ababa, Ethiopia",
       href: "#",
     },
-  ]
+  ];
 
   const socialLinks = [
     {
       icon: <Github className="w-6 h-6" />,
       label: "GitHub",
-      href: "https://github.com/Dev1994-code",
+      href: "https://github.com/babchulo1048",
       color: "hover:text-gray-400",
     },
     {
       icon: <Linkedin className="w-6 h-6" />,
       label: "LinkedIn",
-      href: "https://www.linkedin.com/in/dawit-engdawork-716072293/",
+      href: "https://www.linkedin.com/in/eyoel-demis-9813192a3",
       color: "hover:text-blue-400",
     },
     {
@@ -81,7 +91,7 @@ export default function Contact() {
       href: "mailto:dawitengdawork33@gmail.com",
       color: "hover:text-orange-400",
     },
-  ]
+  ];
 
   return (
     <section id="contact" className="section-padding bg-slate-800/30">
@@ -90,7 +100,8 @@ export default function Contact() {
           <h2 className="text-4xl font-bold mb-4">Let's Work Together</h2>
           <div className="w-12 h-1 bg-orange-400 mx-auto mb-8"></div>
           <p className="text-slate-300 max-w-2xl mx-auto text-lg">
-            Have a project in mind? I'd love to hear about it. Let's discuss how we can bring your ideas to life.
+            Have a project in mind? I'd love to hear about it. Let's discuss how
+            we can bring your ideas to life.
           </p>
         </div>
 
@@ -103,14 +114,19 @@ export default function Contact() {
               {isSubmitted && (
                 <div className="mb-6 p-4 bg-green-500/10 border border-green-500/20 rounded-lg flex items-center gap-3">
                   <CheckCircle className="w-5 h-5 text-green-400" />
-                  <span className="text-green-400">Message sent successfully! I'll get back to you soon.</span>
+                  <span className="text-green-400">
+                    Message sent successfully! I'll get back to you soon.
+                  </span>
                 </div>
               )}
 
               <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="name" className="block text-sm font-medium mb-2">
+                    <label
+                      htmlFor="name"
+                      className="block text-sm font-medium mb-2"
+                    >
                       Name *
                     </label>
                     <Input
@@ -125,7 +141,10 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label htmlFor="email" className="block text-sm font-medium mb-2">
+                    <label
+                      htmlFor="email"
+                      className="block text-sm font-medium mb-2"
+                    >
                       Email *
                     </label>
                     <Input
@@ -142,7 +161,10 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label htmlFor="subject" className="block text-sm font-medium mb-2">
+                  <label
+                    htmlFor="subject"
+                    className="block text-sm font-medium mb-2"
+                  >
                     Subject *
                   </label>
                   <Input
@@ -158,7 +180,10 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium mb-2">
+                  <label
+                    htmlFor="message"
+                    className="block text-sm font-medium mb-2"
+                  >
                     Message *
                   </label>
                   <Textarea
@@ -199,8 +224,9 @@ export default function Contact() {
             <div>
               <h3 className="text-2xl font-semibold mb-6">Get in touch</h3>
               <p className="text-slate-300 leading-relaxed mb-8">
-                I'm always open to discussing new opportunities, interesting projects, or just having a chat about
-                technology. Feel free to reach out through any of the channels below.
+                I'm always open to discussing new opportunities, interesting
+                projects, or just having a chat about technology. Feel free to
+                reach out through any of the channels below.
               </p>
             </div>
 
@@ -249,11 +275,13 @@ export default function Contact() {
               <CardContent className="p-6">
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
-                  <span className="font-semibold">Available for new projects</span>
+                  <span className="font-semibold">
+                    Available for new projects
+                  </span>
                 </div>
                 <p className="text-slate-300 text-sm">
-                  I'm currently accepting new freelance projects and full-time opportunities. Let's create something
-                  amazing together!
+                  I'm currently accepting new freelance projects and full-time
+                  opportunities. Let's create something amazing together!
                 </p>
               </CardContent>
             </Card>
@@ -261,5 +289,5 @@ export default function Contact() {
         </div>
       </div>
     </section>
-  )
+  );
 }

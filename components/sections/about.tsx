@@ -1,37 +1,46 @@
-"use client"
+"use client";
 
-import { Code, Smartphone, Server, Database, Cloud, Zap } from "lucide-react"
+import { Code, Smartphone, Server, Zap, Brain } from "lucide-react";
 
 export default function About() {
   const services = [
     {
       icon: <Code className="w-8 h-8" />,
-      title: "Frontend Development",
+      title: "Next.js & Frontend Architecture",
       description:
-        "Building responsive and interactive user interfaces with and modern JavaScript frameworks",
+        "Developing high-performance, SEO-friendly web applications and complex administrative dashboards using Next.js and Tailwind CSS.",
+    },
+    {
+      icon: <Brain className="w-8 h-8" />,
+      title: "AI & Computer Vision",
+      description:
+        "Engineering recommendation systems, real-time object detection, and behavior-based risk models.",
     },
     {
       icon: <Server className="w-8 h-8" />,
-      title: "Backend Development",
-      description: "Creating robust server-side applications with Laravel, and RESTful APIs",
+      title: "Full-Stack Integration",
+      description:
+        "Seamlessly connecting modern frontends with robust backends using Node.js, Laravel, and RESTful APIs.",
     },
-    {
-      icon: <Database className="w-8 h-8" />,
-      title: "Database Design",
-      description: "Building and improving databases with MySQL, PostgreSQL, and MongoDB to support scalable apps.",
-    },
-    {
-      icon: <Cloud className="w-8 h-8" />,
-      title: "Cloud Deployment",
-      description: "Deploying applications on Render,Netlify, Vercel, and other cloud platforms with CI/CD pipelines",
-    },
-  ]
+  ];
 
   const stats = [
-    { number: "10+", label: "Completed Projects", icon: <Zap className="w-6 h-6" /> },
-    { number: "98%", label: "Client Satisfaction", icon: <Smartphone className="w-6 h-6" /> },
-    { number: "2+", label: "Years Experience", icon: <Code className="w-6 h-6" /> },
-  ]
+    {
+      number: "3+",
+      label: "Projects Completed",
+      icon: <Zap className="w-6 h-6" />,
+    },
+    {
+      number: "98%",
+      label: "Client Satisfaction",
+      icon: <Smartphone className="w-6 h-6" />,
+    },
+    {
+      number: "2+",
+      label: "Years Experience",
+      icon: <Code className="w-6 h-6" />,
+    },
+  ];
 
   return (
     <section id="about" className="section-padding bg-slate-800/30">
@@ -59,26 +68,46 @@ export default function About() {
                   <h3 className="text-xl font-semibold mb-2 group-hover:text-orange-400 transition-colors duration-300">
                     {service.title}
                   </h3>
-                  <p className="text-slate-400 leading-relaxed">{service.description}</p>
+                  <p className="text-slate-400 leading-relaxed">
+                    {service.description}
+                  </p>
                 </div>
               </div>
             ))}
           </div>
 
           {/* About Content */}
-<div className="space-y-8 animate-in slide-in-from-right duration-700">
-  <h2 className="text-4xl font-bold">About Me</h2>
-  <div className="space-y-4 text-slate-300 leading-relaxed">
-    <p>
-      I embarked on my software development journey driven by a passion for building scalable and efficient web applications that blend strong backend logic with smooth user experiences. Specializing in Laravel and React, I enjoy creating dynamic full-stack solutions that bring ideas to life.
-    </p>
-    <p>
-      My experience includes developing end-to-end ecommerce platforms like <strong>meriSparePart</strong>—a Telebirr-integrated marketplace with RESTful APIs and secure payment flows—and working on robust student management systems that handle user profiles, image uploads, and role-based access seamlessly. I focus on clean architecture, reusable components, and maintainable code to deliver performance and reliability.
-    </p>
-    <p>
-      Beyond coding, I love exploring new frameworks, optimizing Docker-based deployments, and collaborating with other developers to push forward Ethiopia’s growing tech ecosystem.
-    </p>
-  </div>
+          <div className="space-y-8 animate-in slide-in-from-right duration-700">
+            <h2 className="text-4xl font-bold">About Me</h2>
+            <div className="space-y-4 text-slate-300 leading-relaxed">
+              <p>
+                As a developer focused on{" "}
+                <strong>Next.js and modern JavaScript ecosystems</strong>, I
+                specialize in engineering sophisticated, data-driven dashboards
+                that transform complex datasets into intuitive, high-performance
+                user interfaces. My work involves crafting centralized
+                administrative panels and multi-functional platforms where I
+                manage everything from real-time data visualization on the
+                frontend to secure logic and integration on the backend.
+              </p>
+
+              <p>
+                My expertise extends to <strong>AI and Computer Vision</strong>,
+                where I have developed real-time detection systems for security
+                monitoring and predictive models for behavior analysis. By
+                combining Next.js with powerful backend tools like Python and
+                Node.js, I build intelligent architectures that bridge the gap
+                between complex data processing and seamless user experiences.
+              </p>
+
+              <p>
+                I thrive on solving complex problems, whether it's optimizing
+                Docker-based CI/CD pipelines or integrating secure financial
+                processing flows. I am committed to delivering clean,
+                maintainable code that balances technical rigor with a smooth,
+                responsive user experience.
+              </p>
+            </div>
 
             {/* Stats */}
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12">
@@ -91,7 +120,9 @@ export default function About() {
                   <div className="flex justify-center mb-3 text-orange-400 group-hover:scale-110 transition-transform duration-300">
                     {stat.icon}
                   </div>
-                  <div className="text-3xl font-bold mb-2 gradient-text">{stat.number}</div>
+                  <div className="text-3xl font-bold mb-2 gradient-text">
+                    {stat.number}
+                  </div>
                   <div className="text-slate-400 text-sm">{stat.label}</div>
                 </div>
               ))}
@@ -100,5 +131,5 @@ export default function About() {
         </div>
       </div>
     </section>
-  )
+  );
 }
